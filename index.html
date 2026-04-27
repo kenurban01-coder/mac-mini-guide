@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mac Mini 新手指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --text2: #8888aa;
+    --text3: #55557777;
+    --accent: #6e74ff;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --teal: #2dd4bf;
+    --pink: #f472b6;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Noto Sans TC', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(110,116,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,116,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  header {
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .logo-area { display: flex; align-items: center; gap: 16px; }
+
+  .apple-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #1c1c26 0%, #2a2a38 100%);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .header-title h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-title p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    background: rgba(110,116,255,0.12);
+    color: var(--accent2);
+    border: 1px solid rgba(110,116,255,0.2);
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    padding: 16px 24px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text2);
+    background: none; border: none; cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: var(--sans);
+  }
+
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  .section { display: none; padding: 48px 0; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header { margin-bottom: 32px; }
+  .section-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .section-header p { font-size: 14px; color: var(--text2); }
+
+  .search-wrap { position: relative; margin-bottom: 32px; }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text2); font-size: 14px; }
+
+  .search-input {
+    width: 100%; padding: 11px 16px 11px 40px;
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 10px; color: var(--text);
+    font-size: 14px; font-family: var(--sans); outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input::placeholder { color: var(--text2); }
+  .search-input:focus { border-color: var(--accent); }
+
+  .shortcut-group {
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .group-header {
+    padding: 12px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text2);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .shortcut-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+    transition: background 0.15s;
+  }
+  .shortcut-row:last-child { border-bottom: none; }
+  .shortcut-row:hover { background: rgba(255,255,255,0.02); }
+
+  .shortcut-desc { flex: 1; }
+  .shortcut-desc .label { font-size: 14px; color: var(--text); display: block; }
+  .shortcut-desc .sub { font-size: 12px; color: var(--text2); margin-top: 1px; display: block; }
+
+  .keys { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+  .key {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 3px 8px; min-width: 30px; height: 26px;
+    background: var(--surface2);
+    border: 1px solid var(--border2); border-bottom-width: 2px;
+    border-radius: 6px;
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--text); white-space: nowrap;
+  }
+
+  .plus { font-size: 11px; color: var(--text2); }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+  }
+
+  .tip-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .tip-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+  .tip-icon-wrap {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 12px;
+  }
+
+  .tip-card h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .tip-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  .tip-card.c-blue .tip-icon-wrap { background: rgba(110,116,255,0.12); }
+  .tip-card.c-green .tip-icon-wrap { background: rgba(52,211,153,0.12); }
+  .tip-card.c-amber .tip-icon-wrap { background: rgba(251,191,36,0.12); }
+  .tip-card.c-pink .tip-icon-wrap { background: rgba(244,114,182,0.12); }
+  .tip-card.c-teal .tip-icon-wrap { background: rgba(45,212,191,0.12); }
+  .tip-card.c-red .tip-icon-wrap { background: rgba(248,113,113,0.12); }
+
+  .setup-list {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 24px;
+  }
+
+  .setup-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px; border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .setup-item:last-child { border-bottom: none; }
+  .setup-item:hover { background: rgba(255,255,255,0.02); }
+
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(110,116,255,0.15);
+    border: 1px solid rgba(110,116,255,0.3);
+    color: var(--accent2);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+    font-family: var(--mono);
+  }
+
+  .setup-info h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .setup-info p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  .setup-path {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 8px; padding: 4px 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 12px; color: var(--text2);
+    font-family: var(--mono);
+  }
+
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+
+  .compare-table th {
+    padding: 14px 20px; text-align: left;
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text2); background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-table td {
+    padding: 13px 20px; font-size: 14px;
+    border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .compare-table .win-col { color: var(--text2); }
+  .compare-table .mac-col { color: var(--accent2); font-weight: 500; }
+
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .app-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .app-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+  .app-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+
+  .app-info h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .app-info p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  .free-tag {
+    display: inline-block; margin-top: 6px; padding: 2px 8px;
+    background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.2);
+    color: var(--green); font-size: 11px; font-weight: 500; border-radius: 6px;
+  }
+
+  .builtin-tag {
+    display: inline-block; margin-top: 6px; padding: 2px 8px;
+    background: rgba(110,116,255,0.1); border: 1px solid rgba(110,116,255,0.2);
+    color: var(--accent2); font-size: 11px; font-weight: 500; border-radius: 6px;
+  }
+
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 24px; padding: 16px 20px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; font-size: 13px; color: var(--text2);
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+
+  .sub-heading {
+    font-size: 12px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text2); margin-bottom: 16px; margin-top: 8px;
+  }
+
+  footer {
+    padding: 32px 0; border-top: 1px solid var(--border);
+    text-align: center; font-size: 13px; color: var(--text2);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 0 28px; }
+    .section { padding: 32px 0; }
+    .nav-btn { padding: 14px 16px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="apple-icon">🍎</div>
+        <div class="header-title">
+          <h1>Mac Mini 新手指南</h1>
+          <p>Mac Mini 4 · macOS · 給新手的完整操作參考</p>
+        </div>
+      </div>
+      <div class="badge">✦ 2025 版</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="switchTab('shortcuts', this)">⌨️ 快捷鍵</button>
+      <button class="nav-btn" onclick="switchTab('tips', this)">💡 操作技巧</button>
+      <button class="nav-btn" onclick="switchTab('setup', this)">⚙️ 初始設定</button>
+      <button class="nav-btn" onclick="switchTab('apps', this)">📦 常用 App</button>
+      <button class="nav-btn" onclick="switchTab('compare', this)">🔄 vs Windows</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 快捷鍵 -->
+  <div id="shortcuts" class="section active">
+    <div class="section-header">
+      <h2>常用快捷鍵</h2>
+      <p>Mac 的快捷鍵以 ⌘ Command 為主，相當於 Windows 的 Ctrl</p>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜尋快捷鍵..." oninput="filterShortcuts()">
+    </div>
+    <div id="shortcut-list">
+      <div class="shortcut-group">
+        <div class="group-header"><span>📋</span> 基本操作</div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">複製</span><span class="sub">Copy</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">C</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">貼上</span><span class="sub">Paste</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">V</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">剪下</span><span class="sub">Cut</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">X</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">全選</span><span class="sub">Select All</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">A</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">復原（上一步）</span><span class="sub">Undo</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">Z</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">重做</span><span class="sub">Redo</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">Z</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">儲存</span><span class="sub">Save</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">S</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">列印</span><span class="sub">Print</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">P</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">開啟新視窗</span><span class="sub">New Window</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">N</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">尋找 / 搜尋</span><span class="sub">Find</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">F</span></div></div>
+      </div>
+
+      <div class="shortcut-group">
+        <div class="group-header"><span>🖥️</span> 視窗與程式</div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">切換應用程式</span><span class="sub">App Switcher — 按住不放可選擇</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">Tab</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">關閉目前視窗</span><span class="sub">程式仍在執行中</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">W</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">完全結束程式</span><span class="sub">Quit App</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">Q</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">最小化視窗到 Dock</span><span class="sub">Minimize</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">M</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">全螢幕切換</span><span class="sub">Full Screen Toggle</span></div><div class="keys"><span class="key">⌃</span><span class="plus">+</span><span class="key">⌘</span><span class="plus">+</span><span class="key">F</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">在同程式切換視窗</span><span class="sub">Switch Windows</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">`</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">強制結束程式</span><span class="sub">程式當掉時使用</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⌥</span><span class="plus">+</span><span class="key">Esc</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">Spotlight 搜尋</span><span class="sub">搜尋 App、檔案、計算、天氣等</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">Space</span></div></div>
+      </div>
+
+      <div class="shortcut-group">
+        <div class="group-header"><span>📸</span> 截圖</div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">截取整個螢幕</span><span class="sub">存到桌面</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">3</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">自選範圍截圖</span><span class="sub">拖曳選取區域</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">4</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">截取特定視窗</span><span class="sub">⌘⇧4 後按空白鍵，再點視窗</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">4</span><span class="plus">→</span><span class="key">Space</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">截圖工具列（含錄影）</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">5</span></div></div>
+      </div>
+
+      <div class="shortcut-group">
+        <div class="group-header"><span>📁</span> Finder 檔案管理</div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">開新資料夾</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">N</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">刪除（移到垃圾桶）</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⌫</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">清空垃圾桶</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">⌫</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">快速預覽檔案</span><span class="sub">Quick Look — 不用開 App 就能預覽</span></div><div class="keys"><span class="key">Space</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">顯示 / 隱藏隱藏檔</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">.</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">前往上一層資料夾</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">↑</span></div></div>
+      </div>
+
+      <div class="shortcut-group">
+        <div class="group-header"><span>🌐</span> 瀏覽器（Safari / Chrome）</div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">開新分頁</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">T</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">關閉分頁</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">W</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">重新開啟剛關的分頁</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">⇧</span><span class="plus">+</span><span class="key">T</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">重新整理頁面</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">R</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">前往網址列</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">L</span></div></div>
+        <div class="shortcut-row"><div class="shortcut-desc"><span class="label">上一頁 / 下一頁</span></div><div class="keys"><span class="key">⌘</span><span class="plus">+</span><span class="key">←</span><span class="plus">/</span><span class="key">→</span></div></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="key">⌘</span> Command</div>
+      <div class="legend-item"><span class="key">⌥</span> Option / Alt</div>
+      <div class="legend-item"><span class="key">⌃</span> Control</div>
+      <div class="legend-item"><span class="key">⇧</span> Shift</div>
+      <div class="legend-item"><span class="key">⌫</span> Delete</div>
+    </div>
+  </div>
+
+  <!-- 操作技巧 -->
+  <div id="tips" class="section">
+    <div class="section-header">
+      <h2>操作技巧與隱藏功能</h2>
+      <p>這些技巧能讓你用 Mac 更順手</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card c-blue"><div class="tip-icon-wrap">🔍</div><h3>Spotlight 超好用</h3><p>按 ⌘ + Space 可以搜尋 App、檔案，還能直接計算數學、查匯率、查天氣，不用另開 App</p></div>
+      <div class="tip-card c-amber"><div class="tip-icon-wrap">🟢</div><h3>視窗三個按鈕</h3><p>紅色 = 關閉視窗（程式還在跑）、黃色 = 最小化、綠色 = 全螢幕。長按綠色可以分割畫面</p></div>
+      <div class="tip-card c-green"><div class="tip-icon-wrap">⌨️</div><h3>切換輸入法</h3><p>按 Caps Lock 鍵可以快速在英文和中文之間切換，比點選方便多了</p></div>
+      <div class="tip-card c-teal"><div class="tip-icon-wrap">🖱️</div><h3>右鍵選單很重要</h3><p>對任何東西按右鍵（或 Control + 點擊）都有隱藏選項，很多功能藏在裡面</p></div>
+      <div class="tip-card c-pink"><div class="tip-icon-wrap">📋</div><h3>剪貼板只有一個</h3><p>Mac 內建只記住最後一次複製。建議安裝 Clipy（免費）來管理多筆複製紀錄</p></div>
+      <div class="tip-card c-blue"><div class="tip-icon-wrap">🖥️</div><h3>Mission Control</h3><p>按 F3 可以看到所有開啟的視窗，方便在多個 App 之間切換，也可以建立多個桌面</p></div>
+      <div class="tip-card c-green"><div class="tip-icon-wrap">👀</div><h3>Quick Look 快速預覽</h3><p>在 Finder 選取任何檔案後按空白鍵，可以不開 App 就預覽內容，包含圖片、PDF、影片</p></div>
+      <div class="tip-card c-amber"><div class="tip-icon-wrap">📺</div><h3>Mac Mini 可接雙螢幕</h3><p>Mac Mini 4 有兩個 Thunderbolt 4 埠和一個 HDMI，最多可以同時接多台螢幕</p></div>
+      <div class="tip-card c-red"><div class="tip-icon-wrap">⚠️</div><h3>程式沒有真正關掉</h3><p>按紅色 X 只是關閉視窗，程式還在執行。要按 ⌘Q 才能完全結束程式，釋放記憶體</p></div>
+      <div class="tip-card c-teal"><div class="tip-icon-wrap">📱</div><h3>iPhone 直接拍照插入</h3><p>在文件中右鍵 → 插入 → 使用 iPhone 相機，可以直接用 iPhone 拍照傳到 Mac</p></div>
+      <div class="tip-card c-pink"><div class="tip-icon-wrap">🔊</div><h3>文字朗讀功能</h3><p>選取任何文字後，按 Edit → 語音 → 開始朗讀，Mac 可以大聲唸出文字，很適合校稿</p></div>
+      <div class="tip-card c-blue"><div class="tip-icon-wrap">↔️</div><h3>分割視窗工作</h3><p>長按視窗左上角的綠色按鈕，可以把螢幕分成左右兩半，同時顯示兩個 App</p></div>
+    </div>
+  </div>
+
+  <!-- 初始設定 -->
+  <div id="setup" class="section">
+    <div class="section-header">
+      <h2>新手初始設定清單</h2>
+      <p>拿到新 Mac 第一件事，照這個順序設定就對了</p>
+    </div>
+    <div class="setup-list">
+      <div class="setup-item"><div class="step-num">01</div><div class="setup-info"><h3>登入 Apple ID</h3><p>讓 iCloud、App Store、訊息、FaceTime 都能正常使用，並同步 iPhone 資料</p><div class="setup-path">⚙️ 系統設定 → 最頂端頭像 → 登入 Apple ID</div></div></div>
+      <div class="setup-item"><div class="step-num">02</div><div class="setup-info"><h3>啟用 iCloud 備份</h3><p>開啟桌面和文件資料夾同步，重要資料自動備份到雲端，換電腦也不怕</p><div class="setup-path">⚙️ 系統設定 → Apple ID → iCloud → iCloud 雲碟</div></div></div>
+      <div class="setup-item"><div class="step-num">03</div><div class="setup-info"><h3>更新 macOS 到最新版</h3><p>確保系統安全性和相容性，新功能也會一起更新</p><div class="setup-path">⚙️ 系統設定 → 一般 → 軟體更新</div></div></div>
+      <div class="setup-item"><div class="step-num">04</div><div class="setup-info"><h3>開啟深色模式（選）</h3><p>晚上看比較不傷眼，也可以選「自動」讓系統依時間自動切換</p><div class="setup-path">⚙️ 系統設定 → 外觀 → 深色 / 自動</div></div></div>
+      <div class="setup-item"><div class="step-num">05</div><div class="setup-info"><h3>調整滑鼠速度</h3><p>預設速度很多人覺得太慢，可以調快一點，找到自己順手的速度</p><div class="setup-path">⚙️ 系統設定 → 滑鼠 → 追蹤速度</div></div></div>
+      <div class="setup-item"><div class="step-num">06</div><div class="setup-info"><h3>調整螢幕睡眠時間</h3><p>設定多久不動之後螢幕自動熄滅，省電又安全</p><div class="setup-path">⚙️ 系統設定 → 螢幕保護程式 → 開始時間</div></div></div>
+      <div class="setup-item"><div class="step-num">07</div><div class="setup-info"><h3>開啟 FileVault 磁碟加密</h3><p>保護你的資料安全，強烈建議開啟</p><div class="setup-path">⚙️ 系統設定 → 隱私權與安全性 → FileVault</div></div></div>
+      <div class="setup-item"><div class="step-num">08</div><div class="setup-info"><h3>安裝常用 App</h3><p>從 App Store 或官方網站安裝你需要的工具，可以參考「常用 App」分頁</p><div class="setup-path">🍎 Dock → App Store → 搜尋安裝</div></div></div>
+    </div>
+  </div>
+
+  <!-- 常用 App -->
+  <div id="apps" class="section">
+    <div class="section-header">
+      <h2>常用 App 推薦</h2>
+      <p>內建 App 介紹 + 新手必裝的好用工具</p>
+    </div>
+    <p class="sub-heading">內建 App</p>
+    <div class="apps-grid" style="margin-bottom:32px;">
+      <div class="app-card"><div class="app-icon">🌐</div><div class="app-info"><h3>Safari</h3><p>省電且與 iPhone 同步書籤密碼</p><span class="builtin-tag">內建</span></div></div>
+      <div class="app-card"><div class="app-icon">📁</div><div class="app-info"><h3>Finder</h3><p>管理所有檔案，相當於 Windows 的檔案總管</p><span class="builtin-tag">內建</span></div></div>
+      <div class="app-card"><div class="app-icon">📝</div><div class="app-info"><h3>備忘錄</h3><p>快速記事，支援掃描文件、繪圖、PDF</p><span class="builtin-tag">內建</span></div></div>
+      <div class="app-card"><div class="app-icon">✉️</div><div class="app-info"><h3>郵件</h3><p>管理多個帳號，支援 Gmail / Outlook</p><span class="builtin-tag">內建</span></div></div>
+      <div class="app-card"><div class="app-icon">📅</div><div class="app-info"><h3>行事曆</h3><p>同步 iPhone 行程，支援 Google Calendar</p><span class="builtin-tag">內建</span></div></div>
+      <div class="app-card"><div class="app-icon">🖼️</div><div class="app-info"><h3>預覽程式</h3><p>開啟 PDF 和圖片，可簡單編輯和簽名</p><span class="builtin-tag">內建</span></div></div>
+    </div>
+    <p class="sub-heading">推薦安裝（免費）</p>
+    <div class="apps-grid">
+      <div class="app-card"><div class="app-icon">↔️</div><div class="app-info"><h3>Rectangle</h3><p>用快捷鍵排列視窗位置，超方便</p><span class="free-tag">免費</span></div></div>
+      <div class="app-card"><div class="app-icon">📋</div><div class="app-info"><h3>Clipy</h3><p>記住多次複製的內容，再也不怕蓋掉</p><span class="free-tag">免費</span></div></div>
+      <div class="app-card"><div class="app-icon">🗜️</div><div class="app-info"><h3>The Unarchiver</h3><p>支援 ZIP、RAR 等各種壓縮格式</p><span class="free-tag">App Store 免費</span></div></div>
+      <div class="app-card"><div class="app-icon">🎬</div><div class="app-info"><h3>IINA</h3><p>最好用的影片播放器，支援幾乎所有格式</p><span class="free-tag">免費</span></div></div>
+      <div class="app-card"><div class="app-icon">🌍</div><div class="app-info"><h3>Google Chrome</h3><p>如果習慣 Chrome，可以和 Windows 同步書籤</p><span class="free-tag">免費</span></div></div>
+      <div class="app-card"><div class="app-icon">📡</div><div class="app-info"><h3>Stats</h3><p>在選單列顯示 CPU、記憶體使用狀況</p><span class="free-tag">免費</span></div></div>
+    </div>
+  </div>
+
+  <!-- vs Windows -->
+  <div id="compare" class="section">
+    <div class="section-header">
+      <h2>Mac vs Windows 對照表</h2>
+      <p>從 Windows 換過來的新手，這些名詞對照最有用</p>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Windows 的叫法</th>
+          <th>Mac 的叫法</th>
+          <th>說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="win-col">檔案總管</td><td class="mac-col">Finder</td><td style="font-size:13px;color:var(--text2);">管理所有檔案和資料夾的程式</td></tr>
+        <tr><td class="win-col">工作列（底部）</td><td class="mac-col">Dock</td><td style="font-size:13px;color:var(--text2);">放常用 App 的快捷列，預設在底部</td></tr>
+        <tr><td class="win-col">系統匣（右下角）</td><td class="mac-col">選單列（右上角）</td><td style="font-size:13px;color:var(--text2);">顯示 Wi-Fi、音量、時間等狀態</td></tr>
+        <tr><td class="win-col">Ctrl 鍵</td><td class="mac-col">⌘ Command 鍵</td><td style="font-size:13px;color:var(--text2);">大多數快捷鍵的主角</td></tr>
+        <tr><td class="win-col">Alt 鍵</td><td class="mac-col">⌥ Option 鍵</td><td style="font-size:13px;color:var(--text2);">功能類似但位置不同</td></tr>
+        <tr><td class="win-col">右鍵選單</td><td class="mac-col">右鍵 or Control + 點擊</td><td style="font-size:13px;color:var(--text2);">一般滑鼠右鍵就可以</td></tr>
+        <tr><td class="win-col">工作管理員</td><td class="mac-col">活動監視器</td><td style="font-size:13px;color:var(--text2);">查看 CPU、記憶體，強制結束程式</td></tr>
+        <tr><td class="win-col">控制台</td><td class="mac-col">系統設定</td><td style="font-size:13px;color:var(--text2);">所有系統設定都在這裡</td></tr>
+        <tr><td class="win-col">Alt + F4 關程式</td><td class="mac-col">⌘ + Q</td><td style="font-size:13px;color:var(--text2);">完全結束程式</td></tr>
+        <tr><td class="win-col">Ctrl + Alt + Delete</td><td class="mac-col">⌘ + ⌥ + Esc</td><td style="font-size:13px;color:var(--text2);">強制結束沒有回應的程式</td></tr>
+        <tr><td class="win-col">Delete 鍵（向後刪除）</td><td class="mac-col">Fn + ⌫</td><td style="font-size:13px;color:var(--text2);">Mac 的 ⌫ 是向前刪除</td></tr>
+        <tr><td class="win-col">資源回收桶</td><td class="mac-col">垃圾桶</td><td style="font-size:13px;color:var(--text2);">在 Dock 最右端，清空才真正刪除</td></tr>
+        <tr><td class="win-col">程式安裝 .exe</td><td class="mac-col">程式安裝 .dmg / .pkg</td><td style="font-size:13px;color:var(--text2);">或直接從 App Store 安裝</td></tr>
+        <tr><td class="win-col">Program Files</td><td class="mac-col">應用程式資料夾</td><td style="font-size:13px;color:var(--text2);">所有 App 都在 Applications 資料夾</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Mac Mini 新手指南 · 祝使用愉快 🍎</p>
+  </div>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterShortcuts() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.shortcut-group').forEach(group => {
+    let anyVisible = false;
+    group.querySelectorAll('.shortcut-row').forEach(row => {
+      const show = !q || row.innerText.toLowerCase().includes(q);
+      row.style.display = show ? '' : 'none';
+      if (show) anyVisible = true;
+    });
+    group.style.display = anyVisible ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
